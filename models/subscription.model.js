@@ -6,6 +6,7 @@ const crear = async (datos) => {
     const query = `
       INSERT INTO subscripciones (
         email,
+        user_id,
         purchase_token,
         product_id,
         order_id,
@@ -19,11 +20,12 @@ const crear = async (datos) => {
         moneda,
         cancelado,
         datos_raw
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `;
 
     const [result] = await connection.execute(query, [
       datos.email,
+      datos.user_id,
       datos.purchase_token,
       datos.product_id,
       datos.order_id,

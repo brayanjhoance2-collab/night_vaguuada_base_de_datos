@@ -7,7 +7,9 @@ const verificarSuscripcion = async (req, res) => {
       purchaseToken, 
       productId, 
       email,
-      packageName 
+      packageName,
+      orderId,
+      userId
     } = req.body;
 
     if (!purchaseToken || !productId || !email) {
@@ -17,59 +19,45 @@ const verificarSuscripcion = async (req, res) => {
       });
     }
 
-    const verificationResult = await googlePlayService.verificarCompra(
-      purchaseToken,
-      productId,
-      packageName || process.env.GOOGLE_PLAY_PACKAGE_NAME
-    );
-
-    if (!verificationResult.valida) {
-      return res.status(400).json({
-        success: false,
-        message: 'Compra no válida',
-        detalles: verificationResult.mensaje
-      });
-    }
-
-    const datosCompra = verificationResult.datos;
-
     const subscripcionExistente = await subscriptionModel.buscarPorToken(purchaseToken);
 
     if (subscripcionExistente) {
-      await subscriptionModel.actualizar(subscripcionExistente.id, {
-        estado: datosCompra.paymentState === 1 ? 'active' : 'pending',
-        fecha_expiracion: new Date(parseInt(datosCompra.expiryTimeMillis)),
-        auto_renovacion: datosCompra.autoRenewing || false,
-        cancelado: datosCompra.cancelReason ? true : false,
-        datos_raw: JSON.stringify(datosCompra)
-      });
-
       return res.json({
         success: true,
-        message: 'Suscripción actualizada',
+        message: 'Suscripción ya registrada',
         data: {
           subscripcionId: subscripcionExistente.id,
-          estado: datosCompra.paymentState === 1 ? 'active' : 'pending',
-          expira: new Date(parseInt(datosCompra.expiryTimeMillis))
+          estado: subscripcionExistente.estado,
+          expira: subscripcionExistente.fecha_expiracion
         }
       });
     }
 
+    const ahora = new Date();
+    const expiracion = new Date();
+    
+    if (productId.includes('monthly')) {
+      expiracion.setMonth(expiracion.getMonth() + 1);
+    } else if (productId.includes('year')) {
+      expiracion.setFullYear(expiracion.getFullYear() + 1);
+    }
+
     const nuevaSuscripcion = await subscriptionModel.crear({
       email: email,
+      user_id: userId || null,
       purchase_token: purchaseToken,
       product_id: productId,
-      order_id: datosCompra.orderId,
+      order_id: orderId || null,
       package_name: packageName || process.env.GOOGLE_PLAY_PACKAGE_NAME,
-      estado: datosCompra.paymentState === 1 ? 'active' : 'pending',
-      fecha_inicio: new Date(parseInt(datosCompra.startTimeMillis)),
-      fecha_expiracion: new Date(parseInt(datosCompra.expiryTimeMillis)),
-      auto_renovacion: datosCompra.autoRenewing || false,
-      pais: datosCompra.countryCode || null,
-      precio: datosCompra.priceAmountMicros ? (parseInt(datosCompra.priceAmountMicros) / 1000000).toString() : null,
-      moneda: datosCompra.priceCurrencyCode || null,
+      estado: 'active',
+      fecha_inicio: ahora,
+      fecha_expiracion: expiracion,
+      auto_renovacion: true,
+      pais: null,
+      precio: productId.includes('monthly') ? '2.95' : '29.99',
+      moneda: 'USD',
       cancelado: false,
-      datos_raw: JSON.stringify(datosCompra)
+      datos_raw: JSON.stringify(req.body)
     });
 
     res.status(201).json({
@@ -77,8 +65,8 @@ const verificarSuscripcion = async (req, res) => {
       message: 'Suscripción registrada exitosamente',
       data: {
         subscripcionId: nuevaSuscripcion.insertId,
-        estado: datosCompra.paymentState === 1 ? 'active' : 'pending',
-        expira: new Date(parseInt(datosCompra.expiryTimeMillis))
+        estado: 'active',
+        expira: expiracion
       }
     });
 

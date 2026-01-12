@@ -5,6 +5,7 @@ USE nightvagua_db;
 CREATE TABLE IF NOT EXISTS subscripciones (
   id INT AUTO_INCREMENT PRIMARY KEY,
   email VARCHAR(255) NOT NULL,
+  user_id INT DEFAULT NULL,
   purchase_token TEXT NOT NULL,
   product_id VARCHAR(255) NOT NULL,
   order_id VARCHAR(255),
@@ -22,6 +23,7 @@ CREATE TABLE IF NOT EXISTS subscripciones (
   fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   fecha_actualizacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   INDEX idx_email (email),
+  INDEX idx_user_id (user_id),
   INDEX idx_purchase_token (purchase_token(255)),
   INDEX idx_estado (estado),
   INDEX idx_fecha_expiracion (fecha_expiracion),

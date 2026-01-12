@@ -1,0 +1,126 @@
+{
+  "info": {
+    "name": "Nightvagua Subscriptions API",
+    "description": "Colección para testear API de suscripciones Google Play",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://72.60.170.61:3004/health",
+          "protocol": "http",
+          "host": ["72", "60", "170", "61"],
+          "port": "3004",
+          "path": ["health"]
+        },
+        "description": "Verificar que el servidor está corriendo"
+      }
+    },
+    {
+      "name": "Verificar Suscripción",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"purchaseToken\": \"eyJvcmRlcklkIjoiR1BBLjEyMzQtNTY3OC05MDEyLjM0NTYiLCJwdXJjaGFzZVRva2VuIjoiYWJjZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXoiLCJwYWNrYWdlTmFtZSI6ImNvbS50dWFwcC5ub21icmUiLCJwcm9kdWN0SWQiOiJtb250aGx5X3N1YnNjcmlwdGlvbiIsInB1cmNoYXNlVGltZSI6MTcwNTAwMDAwMDAwMCwic3RhcnRUaW1lTWlsbGlzIjoiMTcwNTAwMDAwMDAwMCIsImV4cGlyeVRpbWVNaWxsaXMiOiIxNzM3MDAwMDAwMDAwIiwicGF5bWVudFN0YXRlIjoxLCJhdXRvUmVuZXdpbmciOnRydWUsImNvdW50cnlDb2RlIjoiVVMiLCJwcmljZUFtb3VudE1pY3JvcyI6Mjk1MDAwMCwicHJpY2VDdXJyZW5jeUNvZGUiOiJVU0QifQ==\",\n  \"productId\": \"monthly_subscription\",\n  \"email\": \"test@example.com\",\n  \"packageName\": \"com.tuapp.nombre\"\n}"
+        },
+        "url": {
+          "raw": "http://72.60.170.61:3004/api/subscriptions/verify",
+          "protocol": "http",
+          "host": ["72", "60", "170", "61"],
+          "port": "3004",
+          "path": ["api", "subscriptions", "verify"]
+        },
+        "description": "Registrar una nueva suscripción"
+      }
+    },
+    {
+      "name": "Obtener Estado de Suscripción",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://72.60.170.61:3004/api/subscriptions/status/test@example.com",
+          "protocol": "http",
+          "host": ["72", "60", "170", "61"],
+          "port": "3004",
+          "path": ["api", "subscriptions", "status", "test@example.com"]
+        },
+        "description": "Verificar estado de suscripción por email"
+      }
+    },
+    {
+      "name": "Obtener Historial",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://72.60.170.61:3004/api/subscriptions/history/test@example.com",
+          "protocol": "http",
+          "host": ["72", "60", "170", "61"],
+          "port": "3004",
+          "path": ["api", "subscriptions", "history", "test@example.com"]
+        },
+        "description": "Obtener historial completo de suscripciones"
+      }
+    },
+    {
+      "name": "Webhook Google Play - Renovación",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": {\n    \"data\": \"eyJzdWJzY3JpcHRpb25Ob3RpZmljYXRpb24iOnsidmVyc2lvbiI6IjEuMCIsIm5vdGlmaWNhdGlvblR5cGUiOjIsInB1cmNoYXNlVG9rZW4iOiJleUpwY21SbGNrbGtJam9pUjFCQkxqRXlNelF0TlRZM09DMDVNREV5TGpNME5UWWlMQ0p3ZFhKamFHRnpaVlJ2YTJWdUlqb2lZV0pqWkdWbVoycHBhbXRzYlc1dmNIRnljM1IxZG5kNGVYb2lMQ0p3WVdOcllXZGxUbUZ0WlNJNkltTnZiUzUwZFdGd2NDNXViMjFpY21VaUxDSndjbTlrZFdOMFNXUWlPaUp0YjI1MGFHeDVYM04xWW5OamNtbHdkR2x2YmlJc0luQjFjbU5vWVhObFZHbHRaU0k2TVRjd05UQXdNREF3TURBd01Dd2ljM1JoY25SVGFXMWxUV2xzYkdseklqb2lNVGN3TlRBd01EQXdNREF3TUNJc0ltVjRjR2x5ZVZScGJXVk5hV3hzYVhNaU9pSXhOek0zTURBd01EQXdNREF3SWl3aWNHRjViV1Z1ZEZOMFlYUmxJam94TENKaGRYUnZVbVZ1WlhkcGJtY2lPblJ5ZFdVc0ltTnZkVzUwY25sRGIyUmxJam9pVlZNaUxDSndZbWxqWlVGdGIzVnVkRTFwWTNKdmN5STZJakkzTlRBd01EQWlMQ0p3Y21salpVTjFjbkpsYm1ONVEyOWtaU0k2SWxWVFJDSjkiLCJzdWJzY3JpcHRpb25JZCI6Im1vbnRobHlfc3Vic2NyaXB0aW9uIn19\",\n    \"messageId\": \"12345678\",\n    \"publishTime\": \"2025-01-11T10:00:00.000Z\"\n  }\n}"
+        },
+        "url": {
+          "raw": "http://72.60.170.61:3004/api/subscriptions/webhook",
+          "protocol": "http",
+          "host": ["72", "60", "170", "61"],
+          "port": "3004",
+          "path": ["api", "subscriptions", "webhook"]
+        },
+        "description": "Simular webhook de Google Play (renovación)"
+      }
+    },
+    {
+      "name": "Webhook Google Play - Cancelación",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": {\n    \"data\": \"eyJzdWJzY3JpcHRpb25Ob3RpZmljYXRpb24iOnsidmVyc2lvbiI6IjEuMCIsIm5vdGlmaWNhdGlvblR5cGUiOjMsInB1cmNoYXNlVG9rZW4iOiJleUpwY21SbGNrbGtJam9pUjFCQkxqRXlNelF0TlRZM09DMDVNREV5TGpNME5UWWlMQ0p3ZFhKamFHRnpaVlJ2YTJWdUlqb2lZV0pqWkdWbVoycHBhbXRzYlc1dmNIRnljM1IxZG5kNGVYb2lMQ0p3WVdOcllXZGxUbUZ0WlNJNkltTnZiUzUwZFdGd2NDNXViMjFpY21VaUxDSndjbTlrZFdOMFNXUWlPaUp0YjI1MGFHeDVYM04xWW5OamNtbHdkR2x2YmlJc0luQjFjbU5vWVhObFZHbHRaU0k2TVRjd05UQXdNREF3TURBd01Dd2ljM1JoY25SVGFXMWxUV2xzYkdseklqb2lNVGN3TlRBd01EQXdNREF3TUNJc0ltVjRjR2x5ZVZScGJXVk5hV3hzYVhNaU9pSXhOek0zTURBd01EQXdNREF3SWl3aWNHRjViV1Z1ZEZOMFlYUmxJam94TENKaGRYUnZVbVZ1WlhkcGJtY2lPbVpoYkhObExDSmpZVzVqWld4U1pXRnpiMjRpT2pBc0ltTnZkVzUwY25sRGIyUmxJam9pVlZNaUxDSndZbWxqWlVGdGIzVnVkRTFwWTNKdmN5STZJakkzTlRBd01EQWlMQ0p3Y21salpVTjFjbkpsYm1ONVEyOWtaU0k2SWxWVFJDSjkiLCJzdWJzY3JpcHRpb25JZCI6Im1vbnRobHlfc3Vic2NyaXB0aW9uIn19\",\n    \"messageId\": \"12345679\",\n    \"publishTime\": \"2025-01-11T10:05:00.000Z\"\n  }\n}"
+        },
+        "url": {
+          "raw": "http://72.60.170.61:3004/api/subscriptions/webhook",
+          "protocol": "http",
+          "host": ["72", "60", "170", "61"],
+          "port": "3004",
+          "path": ["api", "subscriptions", "webhook"]
+        },
+        "description": "Simular webhook de Google Play (cancelación)"
+      }
+    }
+  ]
+}
